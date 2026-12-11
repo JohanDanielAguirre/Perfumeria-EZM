@@ -11,7 +11,6 @@ export interface CatalogRow {
     maxPrice: string;
 }
 export interface CatalogProduct {
-    id: string;
     name: string;
     imageUrl: string | null;
     type: string;

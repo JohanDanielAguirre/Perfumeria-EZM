@@ -25,7 +25,6 @@ describe('CatalogService', () => {
         const { service, pool } = makeService([publicRow]);
         await expect(service.findProducts()).resolves.toEqual([
             {
-                id: 'demo-fragrance-01',
                 name: 'Fragancia demo 01',
                 imageUrl: null,
                 type: 'Perfumería',
@@ -50,7 +49,6 @@ describe('CatalogService', () => {
         const { service } = makeService([partialRow]);
         await expect(service.findProducts()).resolves.toEqual([
             {
-                id: 'demo-fragrance-01',
                 name: 'Fragancia demo 01',
                 imageUrl: null,
                 type: 'Perfumería',

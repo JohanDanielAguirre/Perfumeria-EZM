@@ -60,7 +60,6 @@ let CatalogService = class CatalogService {
     async findProducts(type) {
         const result = await this.pool.query(PRODUCTS_QUERY, [type || null]);
         return result.rows.map((row) => ({
-            id: row.id,
             name: row.name,
             imageUrl: row.imageUrl,
             type: row.type,
