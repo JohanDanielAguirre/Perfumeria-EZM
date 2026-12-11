@@ -28,7 +28,6 @@ describe('CatalogService', () => {
 
     await expect(service.findProducts()).resolves.toEqual([
       {
-        id: 'demo-fragrance-01',
         name: 'Fragancia demo 01',
         imageUrl: null,
         type: 'Perfumería',
@@ -58,7 +57,6 @@ describe('CatalogService', () => {
 
     await expect(service.findProducts()).resolves.toEqual([
       {
-        id: 'demo-fragrance-01',
         name: 'Fragancia demo 01',
         imageUrl: null,
         type: 'Perfumería',

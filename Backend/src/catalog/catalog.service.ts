@@ -49,7 +49,6 @@ export class CatalogService implements OnModuleDestroy {
     const result = await this.pool.query<CatalogRow>(PRODUCTS_QUERY, [type || null]);
 
     return result.rows.map((row) => ({
-      id: row.id,
       name: row.name,
       imageUrl: row.imageUrl,
       type: row.type,

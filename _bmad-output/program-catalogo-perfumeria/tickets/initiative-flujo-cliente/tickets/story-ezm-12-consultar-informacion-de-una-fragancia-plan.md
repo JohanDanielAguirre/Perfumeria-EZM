@@ -3,14 +3,14 @@ title: "EZM-12: Consultar información de una fragancia"
 type: feature
 ticket: "2"
 created: "2026-12-10"
-status: in-progress
+status: built
 baseline_revision: "2c675fd16fa451902a67ffaec8b920a1fe5b16bc1a42ee8b35b8f52944130d62"
 route: full
 route_source: pinned
 risk: medium
 review: quick
 review_source: pinned
-lenses_ran: []
+lenses_ran: [quick]
 review_loop_iteration: 0
 context:
   - "Backend/src/catalog/schema.sql"
@@ -69,9 +69,9 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Backend/src/catalog/schema.sql`, `Backend/src/catalog/fixtures.sql`, `Backend/src/catalog/catalog.types.ts` - Add nullable public classification, olfactory notes, author, and origin fields plus synthetic fixture values/fallback cases -- this represents the data EZM-12 can inspect without inventing real brand content.
-- [ ] `Backend/src/catalog/catalog.service.ts`, `Backend/src/catalog/catalog.controller.ts`, `Backend/src/catalog/catalog.service.spec.ts` - Return compatible public fragrance metadata while enforcing publication, availability, type, and published-variant predicates -- this keeps the public API aligned with INV-1.
-- [ ] `Frontend/app/page.tsx`, `Frontend/app/page.test.tsx`, `Frontend/app/globals.css` - Add accessible product-card activation and an in-page fragrance information view with complete/partial metadata fallbacks and return-focus behavior -- this completes the customer-facing journey.
+- [x] `Backend/src/catalog/schema.sql`, `Backend/src/catalog/fixtures.sql`, `Backend/src/catalog/catalog.types.ts` - Add nullable public classification, olfactory notes, author, and origin fields plus synthetic fixture values/fallback cases -- this represents the data EZM-12 can inspect without inventing real brand content.
+- [x] `Backend/src/catalog/catalog.service.ts`, `Backend/src/catalog/catalog.controller.ts`, `Backend/src/catalog/catalog.service.spec.ts` - Return compatible public fragrance metadata while enforcing publication, availability, type, and published-variant predicates -- this keeps the public API aligned with INV-1.
+- [x] `Frontend/app/page.tsx`, `Frontend/app/page.test.tsx`, `Frontend/app/globals.css` - Add accessible product-card activation and an in-page fragrance information view with complete/partial metadata fallbacks and return-focus behavior -- this completes the customer-facing journey.
 
 **Acceptance Criteria:**
 - E01: WHEN a customer selects a product type, the system shall show only published, available fragrances compatible with that type.
@@ -83,12 +83,16 @@ context:
 
 ## Implementation Notes
 
+Added optional fragrance metadata and accessible in-page fragrance details. The quick review removed database `id` from the public product contract and added client-side filtering as an API-payload guard.
 
 ## Plan Change Log
 
 
 ## Review Triage Log
 
+- **patch** - Public product contract exposed `id`; removed it from the backend contract/mapping and switched React keying to customer-facing fields.
+- **patch** - Selected-type UI relied only on API filtering; added a client-side compatibility guard and a regression test for mixed payload rows.
+- **defer** - EZM-11 VS Code task entries remain in the submitted worktree diff; they are pre-existing EZM-11 workflow support and are not caused by EZM-12 fragrance work.
 
 ## Design Notes
 

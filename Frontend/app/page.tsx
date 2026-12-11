@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 
 type CatalogProduct = {
-  id: string;
   name: string;
   imageUrl: string | null;
   type: string;
@@ -114,7 +113,10 @@ export default function Home() {
           throw new Error('Product request failed');
         }
 
-        setProducts(await response.json() as CatalogProduct[]);
+        const fetchedProducts = await response.json() as CatalogProduct[];
+        setProducts(selectedType
+          ? fetchedProducts.filter((product) => product.type === selectedType)
+          : fetchedProducts);
       } catch (requestError) {
         if (!controller.signal.aborted) {
           setError(true);
@@ -366,7 +368,7 @@ export default function Home() {
           ) : (
             <div className="product-grid">
               {products.map((product) => (
-                <article className="product-card" key={product.id}>
+                <article className="product-card" key={`${product.type}:${product.name}`}>
                   <button
                     type="button"
                     className="product-card-button"

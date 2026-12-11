@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import Home from './page';
 
 const product = {
-  id: 'mist-demo',
   name: 'Bruma de prueba',
   imageUrl: '/missing-image.png',
   type: 'Aromaterapia',
@@ -66,6 +65,33 @@ describe('catalog page', () => {
 
     expect(await screen.findByRole('heading', { name: 'Bruma de prueba' })).toBeInTheDocument();
     expect(allTypesButton).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('filters incompatible product payload rows when a type is selected', async () => {
+    const incompatibleProduct = {
+      ...product,
+      name: 'Fragancia incompatible',
+      type: 'Perfumería',
+    };
+    global.fetch = jest.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/catalog/types')) {
+        return jsonResponse(productTypes);
+      }
+      if (url.includes('type=Aromaterapia')) {
+        return jsonResponse([product, incompatibleProduct]);
+      }
+      return jsonResponse([product]);
+    }) as jest.MockedFunction<typeof fetch>;
+
+    render(<Home />);
+
+    fireEvent.click(await screen.findByRole('button', { name: /Aromaterapia Aromas para tus espacios/ }));
+    expect(await screen.findByRole('heading', { name: 'Aromaterapia' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar al catálogo' }));
+
+    expect(await screen.findByRole('heading', { name: 'Bruma de prueba' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Fragancia incompatible' })).not.toBeInTheDocument();
   });
 
   it('shows available type metadata and stable fallbacks for missing metadata', async () => {

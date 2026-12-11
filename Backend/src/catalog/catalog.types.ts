@@ -12,7 +12,6 @@ export interface CatalogRow {
 }
 
 export interface CatalogProduct {
-  id: string;
   name: string;
   imageUrl: string | null;
   type: string;
