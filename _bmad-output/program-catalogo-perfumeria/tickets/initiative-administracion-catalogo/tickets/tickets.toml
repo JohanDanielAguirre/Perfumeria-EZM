@@ -1,0 +1,15 @@
+[[entry]]
+id = 1
+type = "story"
+title = "EZM-27: Administrar tipos y categorías de producto"
+description = "El administrador crea y edita tipos de producto y categorías de fragancia con sus datos y estado de publicación. Las opciones publicadas se asocian a productos y las referenciadas se desactivan en vez de eliminarse."
+verify = "Crear y publicar un tipo/categoría, asociarlo a un producto, comprobar que aparece como opción de catálogo sin cambio de código y verificar que una opción referenciada solo puede desactivarse."
+covers = ["E05"]
+okrs = []
+invariants = ["INV-1", "INV-2"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+references = ["jira — https://practicas-agiles.atlassian.net/browse/EZM-27", "jira epic — https://practicas-agiles.atlassian.net/browse/EZM-9"]
+notes = ["Mantener la interfaz genérica; la imagen de marca se incorporará cuando sea entregada."]

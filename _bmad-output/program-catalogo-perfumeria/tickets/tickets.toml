@@ -1,0 +1,17 @@
+[[initiative]]
+id = 1
+slug = "initiative-flujo-cliente"
+title = "Exploración y configuración para clientes"
+description = "Los clientes exploran el catálogo, configuran una presentación disponible y consultan su precio."
+covers = ["R1"]
+okrs = []
+after = []
+
+[[initiative]]
+id = 2
+slug = "initiative-administracion-catalogo"
+title = "Administración de tipos y categorías"
+description = "Los administradores mantienen tipos de producto y categorías de fragancia que pueden publicarse en el catálogo."
+covers = ["R2"]
+okrs = []
+after = []

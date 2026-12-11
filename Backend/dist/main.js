@@ -5,6 +5,9 @@ const app_module_1 = require("./app.module");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
     const port = process.env.PORT ?? 3000;
+    app.enableCors({
+        origin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000',
+    });
     await app.listen(port, '0.0.0.0');
 }
 void bootstrap();

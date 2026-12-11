@@ -1,0 +1,95 @@
+[[entry]]
+id = 1
+type = "story"
+title = "EZM-10: Consultar el catálogo de productos"
+description = "El cliente consulta productos publicados con su nombre, imagen y precio o rango de precio, y puede filtrar por tipo. Los productos inactivos o no disponibles no se pueden agregar a un pedido."
+verify = "Con productos publicados de distintos tipos, confirmar imagen y rango derivado de las opciones, filtrar por tipo, verificar que los no disponibles se omiten y comprobar carga en <=3 s en al menos 95% de solicitudes normales."
+covers = ["E01"]
+okrs = []
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+references = ["jira — https://practicas-agiles.atlassian.net/browse/EZM-10", "jira epic — https://practicas-agiles.atlassian.net/browse/EZM-5"]
+notes = ["Mantener el frontend genérico; la imagen de marca se incorporará cuando sea entregada."]
+
+[[entry]]
+id = 6
+type = "story"
+title = "EZM-11: Consultar información del tipo de producto"
+description = "El cliente consulta la imagen y descripción de cada tipo de producto antes de seleccionarlo. La navegación sigue disponible cuando faltan esos datos."
+verify = "Abrir los tipos perfume, splash, loción y crema corporal; comprobar imagen/descripcion cuando exista, un fallback cuando falte y navegación por teclado con foco visible."
+covers = ["E01"]
+okrs = []
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+references = ["jira — https://practicas-agiles.atlassian.net/browse/EZM-11", "jira epic — https://practicas-agiles.atlassian.net/browse/EZM-5"]
+notes = ["Mantener el frontend genérico; la imagen de marca se incorporará cuando sea entregada."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "EZM-12: Consultar información de una fragancia"
+description = "El cliente ve las fragancias compatibles y su clasificación, y consulta imagen, notas olfativas, autor y origen cuando esos datos existen. Las fragancias no compatibles no se pueden seleccionar."
+verify = "Tras elegir un tipo de producto, confirmar que solo aparecen fragancias compatibles; abrir una fragancia con datos completos y otra con campos ausentes y verificar que no se muestran valores técnicos internos."
+covers = ["E01"]
+okrs = []
+invariants = ["INV-1"]
+after = [6]
+hitl = false
+risk = "medium"
+refine = true
+references = ["jira — https://practicas-agiles.atlassian.net/browse/EZM-12", "jira epic — https://practicas-agiles.atlassian.net/browse/EZM-5"]
+notes = ["Mantener el frontend genérico; la imagen de marca se incorporará cuando sea entregada."]
+
+[[entry]]
+id = 3
+type = "story"
+title = "EZM-13: Consultar tamaños y tipos de envase"
+description = "El cliente compara tamaños y envases compatibles con imágenes de referencia y descripciones legibles."
+verify = "Después de elegir una fragancia, comprobar que solo se presentan tamaños y envases disponibles, y que las imágenes conservan proporción y las descripciones no se superponen."
+covers = ["E01"]
+okrs = []
+invariants = ["INV-1"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+references = ["jira — https://practicas-agiles.atlassian.net/browse/EZM-13", "jira epic — https://practicas-agiles.atlassian.net/browse/EZM-5"]
+notes = ["Mantener el frontend genérico; la imagen de marca se incorporará cuando sea entregada."]
+
+[[entry]]
+id = 4
+type = "story"
+title = "EZM-14: Configurar las características de un producto"
+description = "El cliente selecciona tipo de producto, fragancia, tamaño y envase entre opciones compatibles, y las selecciones válidas se conservan durante la sesión."
+verify = "Cambiar una selección previa y comprobar que las opciones dependientes se actualizan, que las selecciones incompatibles se eliminan o requieren confirmación, y que las válidas persisten al navegar."
+covers = ["E02"]
+okrs = []
+invariants = ["INV-1", "INV-2"]
+after = [6, 2, 3]
+hitl = false
+risk = "high"
+refine = true
+references = ["jira — https://practicas-agiles.atlassian.net/browse/EZM-14", "jira epic — https://practicas-agiles.atlassian.net/browse/EZM-6"]
+notes = ["Mantener el frontend genérico; la imagen de marca se incorporará cuando sea entregada."]
+
+[[entry]]
+id = 5
+type = "story"
+title = "EZM-15: Consultar el precio de la configuración"
+description = "El cliente ve el precio vigente en COP para la combinación seleccionada, y las combinaciones sin precio o no disponibles no se pueden agregar al pedido."
+verify = "Configurar una combinación con precio, cambiar tamaño/envase y confirmar el recálculo en <=2 s en al menos 95% de operaciones normales; comprobar que una combinación sin precio se rechaza y el valor aparece en COP."
+covers = ["E02"]
+okrs = []
+invariants = ["INV-1", "INV-2"]
+after = [4]
+hitl = false
+risk = "high"
+refine = true
+references = ["jira — https://practicas-agiles.atlassian.net/browse/EZM-15", "jira epic — https://practicas-agiles.atlassian.net/browse/EZM-6"]
+notes = ["Mantener el frontend genérico; la imagen de marca se incorporará cuando sea entregada."]

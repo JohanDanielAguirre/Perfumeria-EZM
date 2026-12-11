@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Perfumeria EZM',
-  description: 'Perfumeria EZM application',
+  title: 'Essenza mía | Catálogo de aromas',
+  description: 'Explora fragancias y aromas para tu piel y tu espacio.',
 };
 
 export default function RootLayout({

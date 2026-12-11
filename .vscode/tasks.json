@@ -1,0 +1,84 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Load Amelia developer workflow",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"& \"$env:USERPROFILE\\.local\\bin\\uv.exe\" run --no-cache _bmad/scripts/render_skill.py --project-root . --skill .agents/skills/bmad-agent-dev --require-version 2"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Load EZM-11 build workflow",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"& \"$env:USERPROFILE\\.local\\bin\\uv.exe\" run --no-cache _bmad/scripts/render_skill.py --project-root . --skill .agents/skills/bmad-build --require-version 2 --set workflow.route=full --set workflow.review=quick"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint approved EZM-11 plan",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"& \"$env:USERPROFILE\\.local\\bin\\uv.exe\" run _bmad/method/scripts/spec_lint.py _bmad-output/program-catalogo-perfumeria/tickets/initiative-flujo-cliente/tickets/story-ezm-11-consultar-informacion-del-tipo-de-producto-plan.md"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Capture EZM-11 baseline diff",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"diff",
+				"--binary",
+				"--no-ext-diff",
+				"--unified=3",
+				"--output=C:/Users/aguir/AppData/Local/Temp/ezm11-baseline-20261210.patch",
+				"2c675fd16fa451902a67ffaec8b920a1fe5b16bc1a42ee8b35b8f52944130d62",
+				"--",
+				"."
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify EZM-11 acceptance gates",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"npm.cmd --prefix Backend run build && npm.cmd --prefix Backend test -- --runInBand && npm.cmd --prefix Frontend test -- --runInBand && npm.cmd --prefix Frontend run build && docker compose config --quiet && docker compose build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stage final EZM-11 diff",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-NoProfile",
+				"-File",
+				".temp-capture-diff.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

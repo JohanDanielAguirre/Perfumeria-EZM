@@ -1,4 +1,8 @@
-import { Controller, Get, Module } from '@nestjs/common';
+import { Controller, Get, Inject, Module } from '@nestjs/common';
+import { Pool } from 'pg';
+import { CatalogController } from './catalog/catalog.controller';
+import { CATALOG_POOL } from './catalog/catalog.constants';
+import { CatalogService } from './catalog/catalog.service';
 
 @Controller()
 class AppController {
@@ -9,6 +13,13 @@ class AppController {
 }
 
 @Module({
-  controllers: [AppController],
+  controllers: [AppController, CatalogController],
+  providers: [
+    {
+      provide: CATALOG_POOL,
+      useFactory: () => new Pool({ connectionString: process.env.DATABASE_URL }),
+    },
+    CatalogService,
+  ],
 })
 export class AppModule {}

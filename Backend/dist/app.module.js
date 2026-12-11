@@ -11,6 +11,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
+const pg_1 = require("pg");
+const catalog_controller_1 = require("./catalog/catalog.controller");
+const catalog_constants_1 = require("./catalog/catalog.constants");
+const catalog_service_1 = require("./catalog/catalog.service");
 let AppController = class AppController {
     getStatus() {
         return { status: 'ok' };
@@ -30,7 +34,14 @@ let AppModule = class AppModule {
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        controllers: [AppController],
+        controllers: [AppController, catalog_controller_1.CatalogController],
+        providers: [
+            {
+                provide: catalog_constants_1.CATALOG_POOL,
+                useFactory: () => new pg_1.Pool({ connectionString: process.env.DATABASE_URL }),
+            },
+            catalog_service_1.CatalogService,
+        ],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map
