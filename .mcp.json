@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"my-mcp-server-4af7a7ae": {
+			"url": "https://mcp.atlassian.com/v2/mcp",
+			"type": "http"
+		}
+	}
+}
